@@ -1,0 +1,178 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5f1e9;
+    color:#222222;
+    font-family: Georgia, serif;
+    line-height: 1.6;
+    padding: 30px 8%;
+}
+
+header {
+    text-align: center;
+    padding: 50px 0;
+    border-bottom: 1px solid #b9b1a5;
+}
+
+header h1 {
+    font-size: 48px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #6b6259;
+    font-size: 16px;
+}
+
+main {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+#introduction {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+#introduction h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+#introduction p {
+    max-width: 550px;
+    margin: 0 auto 30px;
+    color: #625b53;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#start-btn,
+#reveal-btn {
+    background-color: #783d46;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+#start-btn:hover,
+#reveal-btn:hover:not(:disabled) {
+    background-color: #572c33;
+}
+
+#reveal-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#experiment {
+    border-top: 1px solid #b9b1a5;
+    padding: 70px 0;
+}
+
+#experiment  h2{
+   font-size: 32px;
+   margin-bottom: 15px;
+}
+
+#experiment p {
+    color: #625b53;
+    margin-bottom: 15px;
+}
+
+#headlines {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.headline {
+    text-align: left;
+    background-color: #fffdf8;
+    border: 1px solid #d8d0c4;
+    padding: 25px;
+    font-size: 20px;
+    color: #222222;
+    transition: 0.2s;
+}
+
+.headline span {
+    display: block;
+    color: #783d46;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.headline:hover {
+    border-color: #783d46;
+    transform: translateY(-2px);
+}
+
+.headline.selected {
+    border: 2px solid #783d46;
+    background-color: #f0e5df;
+}
+
+#result {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: #fffdf8;
+    border-left: 4px solid #783d46;
+    display: none;
+}
+
+footer {
+    text-align: center;
+    border-top: 1px solid #b9b1a5;
+    padding: 25px;
+    margin-top: 40px;
+    color: #786f65;
+    font-size: 12px;
+}
+
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 5%;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    #introduction h2,
+    #experiment h2 {
+        font-size: 26px;
+    }
+
+    .headline {
+        font-size: 17px;
+    }
+}
+
+#reflection-btn {
+    background-color: #783d46;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    font-size: 14px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+
+#reflection-btn:hover {
+    background-color: #572c33;
+}
