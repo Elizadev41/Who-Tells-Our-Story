@@ -176,3 +176,52 @@ footer {
 #reflection-btn:hover {
     background-color: #572c33;
 }
+
+#missing-context {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #b9b1a5;
+}
+
+#context-options {
+    display: grid;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.context-option {
+    padding: 16px;
+    text-align: left;
+    background-color: #fffdf8;
+    border: 1px solid #b9b1a5;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.context-option:hover,
+.context-option.selected {
+    border: 2px solid #783d46;
+    background-color: #eee7dc;
+}
+
+#context-reveal-btn {
+    padding: 13px 20px;
+    background-color: #783d46;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#context-reveal-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#context-result {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #fffdf8;
+    border-left: 4px solid #783d46;
+    line-height: 1.8;
+}

@@ -2,26 +2,54 @@ const headlines = document.querySelectorAll(".headline");
 const revealBtn = document.getElementById("reveal-btn");
 const result = document.getElementById("result");
 const startBtn = document.getElementById("start-btn");
+const fullStory = document.getElementById("full-story");
+const reflection = document.getElementById("reflection");
+const reflectionBtn = document.getElementById("reflection-btn");
+const contextOptions = document.querySelectorAll(".context-option");
+const contextRevealBtn = document.getElementById("context-reveal-btn");
+const contextResult = document.getElementById("context-result");
 
 let selectedHeadline = null;
 
 const headlineInfo = {
-     A: {
-        title: "Headline A: Deficit framing",
-        description: "This headline focuses on the idea of catching up with the rest of the world.",
-        question: "Does this make you think more about what the city lacks than what it has achieved?"
+    A: {
+        title: "Headline A: Comparison framing",
+        description: "This headline presents the city's development in relation to a wider global technology gap.",
+        question: "What does this comparison make you notice? What might it leave out about the city's own achievements?"
     },
 
     B: {
-        title: "Headline B: Neutral framing",
-        description: "This headline focuses on the opening of the technology centre itself.",
-        question: "What do you learn from this headline? What information is still missing?"
+        title: "Headline B: Deficit framing",
+        description: "The phrase 'struggles to keep up' emphasizes difficulty and being behind.",
+        question: "How does the word 'struggles' shape your impression before you know the full story?"
     },
 
     C: {
         title: "Headline C: Community framing",
-        description: "This headline highlights the local innovators and the opportunities they are creating.",
-        question: "How does focusing on the community change your impression of the story?"
+        description: "This headline focuses on local innovators and the opportunities they are creating.",
+        question: "How does focusing on the community change your impression? What might still be missing?"
+    }
+};
+
+const contextInfo = {
+    A: {
+        title: "Funding and ownership",
+        description: "Knowing who funded the project can reveal who has influence over its goals, decisions and future."
+    },
+
+    B: {
+        title: "Local innovation",
+        description: "Finding out who developed the technology helps us recognize the people and skills behind the project."
+    },
+
+    C: {
+        title: "Community impact",
+        description: "Understanding how young people benefit helps us see whether the project creates meaningful opportunities."
+    },
+
+    D: {
+        title: "Challenges and obstacles",
+        description: "Learning about the challenges gives us a more complete picture instead of showing only the successes."
     }
 };
 
@@ -42,6 +70,8 @@ headlines.forEach(function(headline) {
 
         // CLEAR ANY PREVIOUS RESULT
         result.style.display = "none";
+        fullStory.style.display = "none";
+        reflection.style.display = "none";
 
     });
 
@@ -62,10 +92,12 @@ revealBtn.addEventListener("click", function() {
     `;
 
     result.style.display = "block";
+    fullStory.style.display = "block";
+    reflection.style.display = "none";
 
-    result.scrollIntoView({
+    fullStory.scrollIntoView({
         behavior: "smooth",
-        block: "nearest"
+        block: "start"
     });
 
 });
@@ -75,5 +107,56 @@ startBtn.addEventListener("click", function() {
     document.getElementById("experiment").scrollIntoView({
         behavior: "smooth"
     });
+
+});
+
+reflectionBtn.addEventListener("click", function() {
+
+    reflection.style.display = "block";
+
+    reflection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+});
+
+let selectedContext = null;
+
+contextOptions.forEach(function(option) {
+
+    option.addEventListener("click", function() {
+
+        contextOptions.forEach(function(item) {
+            item.classList.remove("selected");
+        });
+
+        option.classList.add("selected");
+
+        selectedContext = option.dataset.context;
+
+        contextRevealBtn.disabled = false;
+
+        contextResult.style.display = "none";
+
+    });
+
+});
+
+
+contextRevealBtn.addEventListener("click", function() {
+
+    if (selectedContext === null) {
+        return;
+    }
+
+    const information = contextInfo[selectedContext];
+
+    contextResult.innerHTML = `
+        <h3>${information.title}</h3>
+        <p>${information.description}</p>
+    `;
+
+    contextResult.style.display = "block";
 
 });
